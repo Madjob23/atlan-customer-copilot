@@ -1,53 +1,38 @@
-# 🎧 Atlan Support Copilot - Phase 1
+# 🎧 Atlan Support Copilot - Simplified
 
-## 🚀 Quick Start (5 Minutes)
+A streamlined AI-powered customer support ticket classifier.
 
-### 1. Setup Project
+## 🚀 Quick Start (2 Minutes)
+
+### 1. Install Dependencies
 ```bash
-# Clone or create the project structure
-mkdir atlan-support-copilot
-cd atlan-support-copilot
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-### 2. Create the Data File
-Create `data/sample_tickets.json` with your sample ticket data (provided in artifacts above).
-
-### 3. Configure Environment (Optional)
-```bash
-# Copy environment template
-cp .env.template .env
-
-# Edit .env and add your Groq API key (optional - will use mock classifier if not provided)
-# GROQ_API_KEY=your_key_here
-```
-
-### 4. Run the Dashboard
+### 2. Run the App
 ```bash
 streamlit run streamlit_app.py
 ```
 
-The dashboard will open at `http://localhost:8501`
+### 3. Optional: Add Groq API Key
+- Get your key from https://console.groq.com/
+- Enter it in the sidebar
+- Or set: `GROQ_API_KEY=your_key`
 
-## ✨ What You'll See
+## ✨ Features
 
-### **Dashboard Features:**
-- **📊 Classification Metrics**: Total tickets, success rate, average confidence
-- **📈 Visualization Charts**: Topic distribution, Priority vs Sentiment heatmap  
-- **🎫 Interactive Ticket Cards**: Expandable cards showing full classification details
-- **🔍 Smart Filtering**: Filter by priority, sentiment, or topic
-- **🤖 AI Classification**: Each ticket gets classified with:
-  - **Topic Tags**: How-to, Product, Connector, Lineage, API/SDK, SSO, etc.
-  - **Sentiment**: Frustrated, Curious, Angry, Neutral
-  - **Priority**: P0 (High), P1 (Medium), P2 (Low)
-  - **Reasoning**: AI explanation of classification decisions
-  - **Confidence Score**: How confident the AI is (0-100%)
+### **Simplified Architecture:**
+- **No LangGraph** - Direct classification for faster processing
+- **5 Dependencies** - Down from 50+ packages
+- **Mock Fallback** - Works without API key
+- **Simple UI** - Clean, focused interface
+
+### **Classification Results:**
+- **Topics**: How-to, Product, Connector, Lineage, API/SDK, SSO, Glossary
+- **Sentiment**: Frustrated, Curious, Angry, Neutral  
+- **Priority**: High, Medium, Low
+- **Reasoning**: AI explanation of decisions
+- **Confidence**: 0-100% accuracy score
 
 ### **Sample Classifications You'll See:**
 - **TICKET-245** (Snowflake connection): `Connector` + `Frustrated` + `P0`

@@ -1,6 +1,5 @@
 import streamlit as st
 import json
-import asyncio
 import pandas as pd
 from pathlib import Path
 from app.agent.graph import classify_multiple_tickets
@@ -11,36 +10,8 @@ import plotly.graph_objects as go
 st.set_page_config(
     page_title="Atlan Support Copilot",
     page_icon="🎧",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
-
-# Custom CSS for better styling
-st.markdown("""
-<style>
-    .metric-container {
-        background-color: #f0f2f6;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        margin: 0.5rem 0;
-    }
-    .ticket-card {
-        background-color: white;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        border-left: 4px solid #1f77b4;
-        margin: 0.5rem 0;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    .priority-p0 { border-left-color: #ff4444; }
-    .priority-p1 { border-left-color: #ffaa00; }
-    .priority-p2 { border-left-color: #00aa00; }
-    .sentiment-angry { background-color: #ffe6e6; }
-    .sentiment-frustrated { background-color: #fff2e6; }
-    .sentiment-curious { background-color: #e6f3ff; }
-    .sentiment-neutral { background-color: #f9f9f9; }
-</style>
-""", unsafe_allow_html=True)
 
 def load_sample_tickets():
     """Load sample tickets from JSON file"""
@@ -62,7 +33,7 @@ def load_sample_tickets():
 @st.cache_data(ttl=300)  # Cache for 5 minutes
 def get_cached_classifications(tickets_data):
     """Cache classifications to avoid re-processing"""
-    return asyncio.run(classify_multiple_tickets(tickets_data))
+    return classify_multiple_tickets(tickets_data)
 
 def display_classification_metrics(results):
     """Display overall classification metrics"""
@@ -127,7 +98,7 @@ def display_classification_charts(results):
             priority_sentiment[key] = priority_sentiment.get(key, 0) + 1
         
         if priority_sentiment:
-            priorities = ["P0", "P1", "P2"]
+            priorities = ["High", "Medium", "Low"]
             sentiments = ["Angry", "Frustrated", "Curious", "Neutral"]
             
             z_values = []
@@ -186,7 +157,7 @@ def display_ticket_cards(results):
                     st.markdown(f"**Topics:** `{topic_tags}`")
                     
                     # Priority with color coding
-                    priority_colors = {"P0": "🔴", "P1": "🟡", "P2": "🟢"}
+                    priority_colors = {"High": "🔴", "Medium": "🟡", "Low": "🟢"}
                     priority_icon = priority_colors.get(classification["priority"], "⚪")
                     st.markdown(f"**Priority:** {priority_icon} {classification['priority']}")
                     
@@ -272,7 +243,7 @@ def main():
             with col1:
                 priority_filter = st.selectbox(
                     "Filter by Priority", 
-                    ["All", "P0", "P1", "P2"],
+                    ["All", "High", "Medium", "Low"],
                     key="priority_filter"
                 )
             

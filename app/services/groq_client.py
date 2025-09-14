@@ -1,12 +1,12 @@
-import os
 import json
 import random
 from typing import Dict, Any, Optional
 from app.models.schemas import Ticket, TicketClassification
+from app.config import config
 
 class GroqClient:
     def __init__(self, api_key: Optional[str] = None):
-        self.api_key = api_key or os.getenv("GROQ_API_KEY")
+        self.api_key = api_key or config.groq_api_key
         
     def classify_ticket(self, ticket: Ticket) -> Dict[str, Any]:
         """Classify a support ticket using Groq API or fallback to mock"""
